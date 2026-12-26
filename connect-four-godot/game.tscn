@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://kkvw1qoqvfk3"]
+
+[ext_resource type="Script" uid="uid://bj1k8edh5sulm" path="res://game.gd" id="1_80nbo"]
+[ext_resource type="Texture2D" uid="uid://d3on78ehobmhe" path="res://assets/connect_four_arrow.svg" id="2_feb5d"]
+[ext_resource type="Texture2D" uid="uid://c3ofyov07uabt" path="res://assets/connect_four_board.svg" id="3_fc0e3"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_feb5d"]
+
+[node name="game" type="Node2D" unique_id=1229354356]
+script = ExtResource("1_80nbo")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=424074894]
+offset = Vector2(0, -120)
+zoom = Vector2(0.4, 0.4)
+
+[node name="selectors" type="Node" parent="." unique_id=1100521510]
+
+[node name="sprite0" type="Sprite2D" parent="selectors" unique_id=1005271393]
+position = Vector2(-567, -800)
+texture = ExtResource("2_feb5d")
+
+[node name="sprite1" type="Sprite2D" parent="selectors" unique_id=634872759]
+position = Vector2(-378, -800)
+texture = ExtResource("2_feb5d")
+
+[node name="sprite2" type="Sprite2D" parent="selectors" unique_id=673384760]
+position = Vector2(-189, -800)
+texture = ExtResource("2_feb5d")
+
+[node name="sprite3" type="Sprite2D" parent="selectors" unique_id=912207817]
+position = Vector2(-1, -800)
+texture = ExtResource("2_feb5d")
+
+[node name="sprite4" type="Sprite2D" parent="selectors" unique_id=1488460076]
+position = Vector2(189, -800)
+texture = ExtResource("2_feb5d")
+
+[node name="sprite5" type="Sprite2D" parent="selectors" unique_id=861055795]
+position = Vector2(378, -800)
+texture = ExtResource("2_feb5d")
+
+[node name="sprite6" type="Sprite2D" parent="selectors" unique_id=1965955683]
+position = Vector2(567, -800)
+texture = ExtResource("2_feb5d")
+
+[node name="board" type="Node" parent="." unique_id=268331716]
+
+[node name="Sprite2D" type="Sprite2D" parent="board" unique_id=1829980862]
+texture = ExtResource("3_fc0e3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1475733012]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=317769162]
+position = Vector2(0, 567)
+shape = SubResource("WorldBoundaryShape2D_feb5d")

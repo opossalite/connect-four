@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bhk5u1qen4n2o"]
+
+[ext_resource type="Script" uid="uid://y8woi3ntrkyl" path="res://tile.gd" id="1_n3f48"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n3f48"]
+
+[node name="tile" type="CharacterBody2D" unique_id=1374057308]
+script = ExtResource("1_n3f48")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=286436226]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1887214007]
+shape = SubResource("RectangleShape2D_n3f48")
