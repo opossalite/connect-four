@@ -20,5 +20,5 @@ func _on_pv_p_pressed() -> void:
 
 func _on_pv_e_pressed() -> void:
 	var game: Game = GAME.instantiate()
-	game.game_type = Game.GameType.PvP
+	game.game_type = Game.GameType.PvE
 	get_tree().change_scene_to_node(game)

@@ -25,6 +25,7 @@ const OFFSETS: Array[int] = [-567, -378, -189, 0, 189, 378, 567]
 # NOTE: size of board: (1361.0, 1172.0)
 
 var turn_lock: bool = false
+var animation_running: bool = false
 var turn: TILE_COLOR
 var clickable_areas: Array[Area2D]
 var game_type: GameType
@@ -45,29 +46,49 @@ func _ready() -> void:
 		area.mouse_entered.connect(entered_area.bind(i))
 		area.mouse_exited.connect(exited_area.bind(i))
 		area.input_event.connect(clicked_area.bind(i))
+	turn = randi_range(0, 1)
 
 ###
 ### SIGNALS
 ###
 
+
 # Not built to handle multiple pieces falling at once, but this should never happen anyway
-func turn_unlock():
-	turn_lock = false
+func animation_complete():
+	turn = TILE_COLOR.YELLOW if turn == TILE_COLOR.RED else TILE_COLOR.RED
+	if game_type == GameType.PvP:
+		turn_lock = false
+		release_lock_visuals()
+	else:
+		# call the ai if it's their turn, otherwise switch back to the player
+		pass
 
 func entered_area(i: int):
-	clickable_areas[i].get_child(1).texture = CONNECT_FOUR_ARROW_SELECTED
+	if turn_lock == false:
+		clickable_areas[i].get_child(1).texture = CONNECT_FOUR_ARROW_SELECTED
 
 func exited_area(i: int):
-	clickable_areas[i].get_child(1).texture = CONNECT_FOUR_ARROW
-	
+	if turn_lock == false:
+		clickable_areas[i].get_child(1).texture = CONNECT_FOUR_ARROW
+
 func clicked_area(_viewport: Node, event: InputEvent, _shape_idx: int, i: int):
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	if turn_lock == false and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		clickable_areas[i].get_child(1).texture = CONNECT_FOUR_ARROW
 		new_tile(i, turn)
-	pass
 
 ###
 ### FUNCTIONS
 ###
+
+func release_lock_visuals():
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = get_global_mouse_position()
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+
+	for area in get_world_2d().direct_space_state.intersect_point(query):
+		if area.collider in clickable_areas:
+			area.collider.get_child(1).texture = CONNECT_FOUR_ARROW_SELECTED
 
 func new_tile(column: int, color: TILE_COLOR):
 	assert(column >= 0 and column <= 6, "Invalid column: " + str(column))
@@ -77,4 +98,4 @@ func new_tile(column: int, color: TILE_COLOR):
 	tile.set_color(color)
 	tile.position = Vector2(offset, -1050)
 	turn_lock = true
-	tile.on_ground.connect(turn_unlock)
+	tile.on_ground.connect(animation_complete)
