@@ -1,6 +1,8 @@
 class_name ConnectFourTile
 extends CharacterBody2D
 
+signal on_ground
+
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 const CONNECT_FOUR_RED_PIECE := preload("uid://o46h57pfl6up")
@@ -39,8 +41,8 @@ func _physics_process(delta: float) -> void:
 	var collision := move_and_collide(velocity * delta)
 	if collision:
 		if velocity.y < REST_CONSTANT:
-			print("on ground")
 			velocity.y = 0.0
+			on_ground.emit()
 			set_physics_process(false) #movement complete, but still acts as a collision body
 		else:
 			velocity = velocity.bounce(collision.get_normal()) * BOUNCE_CONSTANT
