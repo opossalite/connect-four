@@ -24,7 +24,8 @@ func _ready() -> void:
 	
 	# enable collision
 	var collision_shape := RectangleShape2D.new()
-	collision_shape.size = sprite_2d.texture.get_size()
+	var texture_size := sprite_2d.texture.get_size()
+	collision_shape.size = Vector2(texture_size.x * 0.8, texture_size.y)
 	collision_shape_2d.shape = collision_shape
 
 func set_color(color: TILE_COLOR) -> void:
@@ -39,9 +40,10 @@ func set_color(color: TILE_COLOR) -> void:
 func _physics_process(delta: float) -> void:
 	velocity.y += GRAVITY_CONSTANT * delta
 	var collision := move_and_collide(velocity * delta)
-	if collision:
+	if collision and velocity.y > 0:
 		if velocity.y < REST_CONSTANT:
 			velocity.y = 0.0
+			print("stopped")
 			on_ground.emit()
 			set_physics_process(false) #movement complete, but still acts as a collision body
 		else:

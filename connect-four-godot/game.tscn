@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://d3on78ehobmhe" path="res://assets/connect_four_arrow.svg" id="2_feb5d"]
 [ext_resource type="Texture2D" uid="uid://c3ofyov07uabt" path="res://assets/connect_four_board.svg" id="3_fc0e3"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feb5d"]
+size = Vector2(160, 1400)
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_feb5d"]
 
 [node name="game" type="Node2D" unique_id=1229354356]
@@ -15,41 +18,83 @@ zoom = Vector2(0.4, 0.4)
 
 [node name="selectors" type="Node" parent="." unique_id=1100521510]
 
-[node name="sprite0" type="Sprite2D" parent="selectors" unique_id=1005271393]
-position = Vector2(-567, -800)
+[node name="clickable_area0" type="Area2D" parent="selectors" unique_id=1435426819]
+position = Vector2(-567, -114)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="selectors/clickable_area0" unique_id=1386856653]
+shape = SubResource("RectangleShape2D_feb5d")
+
+[node name="Sprite2D" type="Sprite2D" parent="selectors/clickable_area0" unique_id=1005271393]
+position = Vector2(0, -686)
 texture = ExtResource("2_feb5d")
 
-[node name="sprite1" type="Sprite2D" parent="selectors" unique_id=634872759]
-position = Vector2(-378, -800)
+[node name="clickable_area1" type="Area2D" parent="selectors" unique_id=136717511]
+position = Vector2(-378, -114)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="selectors/clickable_area1" unique_id=1896092908]
+shape = SubResource("RectangleShape2D_feb5d")
+
+[node name="Sprite2D" type="Sprite2D" parent="selectors/clickable_area1" unique_id=634872759]
+position = Vector2(0, -686)
 texture = ExtResource("2_feb5d")
 
-[node name="sprite2" type="Sprite2D" parent="selectors" unique_id=673384760]
-position = Vector2(-189, -800)
+[node name="clickable_area2" type="Area2D" parent="selectors" unique_id=1205680359]
+position = Vector2(-189, -114)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="selectors/clickable_area2" unique_id=934410339]
+shape = SubResource("RectangleShape2D_feb5d")
+
+[node name="Sprite2D" type="Sprite2D" parent="selectors/clickable_area2" unique_id=673384760]
+position = Vector2(0, -686)
 texture = ExtResource("2_feb5d")
 
-[node name="sprite3" type="Sprite2D" parent="selectors" unique_id=912207817]
-position = Vector2(-1, -800)
+[node name="clickable_area3" type="Area2D" parent="selectors" unique_id=1688164844]
+position = Vector2(0, -114)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="selectors/clickable_area3" unique_id=1835662002]
+shape = SubResource("RectangleShape2D_feb5d")
+
+[node name="Sprite2D" type="Sprite2D" parent="selectors/clickable_area3" unique_id=912207817]
+position = Vector2(-1, -686)
 texture = ExtResource("2_feb5d")
 
-[node name="sprite4" type="Sprite2D" parent="selectors" unique_id=1488460076]
-position = Vector2(189, -800)
+[node name="clickable_area4" type="Area2D" parent="selectors" unique_id=741508335]
+position = Vector2(189, -114)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="selectors/clickable_area4" unique_id=1934080615]
+shape = SubResource("RectangleShape2D_feb5d")
+
+[node name="Sprite2D" type="Sprite2D" parent="selectors/clickable_area4" unique_id=1488460076]
+position = Vector2(0, -686)
 texture = ExtResource("2_feb5d")
 
-[node name="sprite5" type="Sprite2D" parent="selectors" unique_id=861055795]
-position = Vector2(378, -800)
+[node name="clickable_area5" type="Area2D" parent="selectors" unique_id=557215964]
+position = Vector2(378, -114)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="selectors/clickable_area5" unique_id=629637040]
+shape = SubResource("RectangleShape2D_feb5d")
+
+[node name="Sprite2D" type="Sprite2D" parent="selectors/clickable_area5" unique_id=861055795]
+position = Vector2(0, -686)
 texture = ExtResource("2_feb5d")
 
-[node name="sprite6" type="Sprite2D" parent="selectors" unique_id=1965955683]
-position = Vector2(567, -800)
+[node name="clickable_area6" type="Area2D" parent="selectors" unique_id=571729518]
+position = Vector2(567, -114)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="selectors/clickable_area6" unique_id=948717059]
+shape = SubResource("RectangleShape2D_feb5d")
+
+[node name="Sprite2D" type="Sprite2D" parent="selectors/clickable_area6" unique_id=1965955683]
+position = Vector2(0, -686)
 texture = ExtResource("2_feb5d")
 
 [node name="board" type="Node" parent="." unique_id=268331716]
 
-[node name="Sprite2D" type="Sprite2D" parent="board" unique_id=1829980862]
-texture = ExtResource("3_fc0e3")
+[node name="StaticBody2D" type="StaticBody2D" parent="board" unique_id=1475733012]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1475733012]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=317769162]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="board/StaticBody2D" unique_id=317769162]
 position = Vector2(0, 567)
 shape = SubResource("WorldBoundaryShape2D_feb5d")
+
+[node name="Sprite2D" type="Sprite2D" parent="board" unique_id=1829980862]
+texture = ExtResource("3_fc0e3")

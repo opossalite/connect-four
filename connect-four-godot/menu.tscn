@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://csr4vh8a6pwgk"]
+
+[ext_resource type="Script" uid="uid://bmrqmw5qbnv8w" path="res://menu.gd" id="1_lti8b"]
+
+[node name="menu" type="Node2D" unique_id=690934057]
+script = ExtResource("1_lti8b")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1263522587]
+
+[node name="PvP" type="Button" parent="." unique_id=1925808907]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -294.0
+offset_top = -137.0
+offset_right = 294.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 72
+text = "Player vs Player"
+
+[node name="PvE" type="Button" parent="." unique_id=1728657036]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -294.0
+offset_top = 36.0
+offset_right = 294.0
+offset_bottom = 143.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 72
+text = "Player vs AI"
+
+[connection signal="pressed" from="PvP" to="." method="_on_pv_p_pressed"]
+[connection signal="pressed" from="PvE" to="." method="_on_pv_e_pressed"]
