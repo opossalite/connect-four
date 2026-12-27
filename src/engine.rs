@@ -1,4 +1,3 @@
-use std::ops::Index;
 
 
 #[derive(Copy, Clone)]
@@ -12,11 +11,14 @@ pub enum PlayerType {
     AI,
 }
 
+#[derive(Clone, Copy)]
 pub enum ConnectFourMessage {
     Ok,
     ColumnFull,
+    InvalidColumn,
     RedWin,
     YellowWin,
+    Tie,
 }
 
 
@@ -26,6 +28,7 @@ pub struct Board {
     turn: Turn,
     player1: PlayerType,
     player2: PlayerType,
+    game_over: Option<ConnectFourMessage>,
 }
 impl Board {
     /// Create a new board
@@ -40,6 +43,7 @@ impl Board {
             turn,
             player1,
             player2,
+            game_over: None,
         }
     }
 
@@ -50,6 +54,14 @@ impl Board {
 
     /// Drop a piece into the board
     pub fn place(&mut self, column: usize) -> ConnectFourMessage {
+        if let Some(result) = self.game_over {
+            return result.clone();
+        }
+
+        if column > 6 {
+            return ConnectFourMessage::InvalidColumn;
+        }
+
         // get the open tile
         let Some(row) = self.tiles[column].iter().position(|&e| e == 0) else {
             return ConnectFourMessage::ColumnFull;
@@ -62,11 +74,18 @@ impl Board {
 
         // detect a winner
         if self.win_detection(column, row) {
-            match self.turn {
-                Turn::Red => ConnectFourMessage::RedWin,
-                Turn::Yellow => ConnectFourMessage::YellowWin,
+            self.game_over = match self.turn {
+                Turn::Red => Some(ConnectFourMessage::RedWin),
+                Turn::Yellow => Some(ConnectFourMessage::YellowWin),
+            };
+            self.game_over.clone().unwrap() //safe unwrap
+        } else { //no winner
+            // check for a tie
+            if self.tiles.iter().all(|col| col[5] != 0) {
+                self.game_over = Some(ConnectFourMessage::Tie);
+                return ConnectFourMessage::Tie;
             }
-        } else {
+
             // switch the turn
             self.turn = match self.turn {
                 Turn::Red => Turn::Yellow,
@@ -79,7 +98,7 @@ impl Board {
     /// Check to see if the newly placed piece creates a win
     fn win_detection(&self, column: usize, row: usize) -> bool {
         let piece = self.tiles[column][row];
-        let col_low = (column - 3).max(0);
+        let col_low = column.saturating_sub(3); //column is a usize, so subtracting into the negatives is panic-prone
         let col_high = (column + 3).min(6);
 
         // check vertically first
