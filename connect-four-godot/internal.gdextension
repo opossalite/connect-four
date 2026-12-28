@@ -1,0 +1,15 @@
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = 4.1
+reloadable = true
+
+[libraries]
+linux.debug.x86_64 =     "res://../connect-four-internal/target/debug/libconnect_four_internal.so"
+linux.release.x86_64 =   "res://../connect-four-internal/target/release/libconnect_four_internal.so"
+windows.debug.x86_64 =   "res://../connect-four-internal/target/debug/libconnect_four_internal.dll"
+windows.release.x86_64 = "res://../connect-four-internal/target/release/libconnect_four_internal.dll"
+macos.debug =            "res://../connect-four-internal/target/debug/libconnect_four_internal.dylib"
+macos.release =          "res://../connect-four-internal/target/release/libconnect_four_internal.dylib"
+macos.debug.arm64 =      "res://../connect-four-internal/target/debug/libconnect_four_internal.dylib"
+macos.release.arm64 =    "res://../connect-four-internal/target/release/libconnect_four_internal.dylib"
+

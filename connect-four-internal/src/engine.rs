@@ -1,14 +1,9 @@
 
 
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, PartialEq)]
 pub enum Turn {
     Red = 1,
     Yellow = -1,
-}
-
-pub enum PlayerType {
-    Player,
-    AI,
 }
 
 #[derive(Clone, Copy)]
@@ -19,44 +14,38 @@ pub enum ConnectFourMessage {
     RedWin,
     YellowWin,
     Tie,
+    WrongTurn,
 }
 
 
 pub struct Board {
-    tiles: [[i8; 6]; 7],
-    tiles_mirror: [[i8; 6]; 7], //mirrored data for yellow in case yellow is an AI
-    turn: Turn,
-    player1: PlayerType,
-    player2: PlayerType,
-    game_over: Option<ConnectFourMessage>,
+    pub tiles: [[i8; 6]; 7],
+    pub tiles_mirror: [[i8; 6]; 7], //mirrored data for yellow in case yellow is an AI
+    pub turn: Turn,
+    pub game_over: Option<ConnectFourMessage>,
 }
 impl Board {
     /// Create a new board
-    pub fn new(player1: PlayerType, player2: PlayerType) -> Self {
-        Self::new_with_turn(player1, player2, Turn::Red)
-    }
-
-    pub fn new_with_turn(player1: PlayerType, player2: PlayerType, turn: Turn) -> Self {
+    pub fn new(turn: Turn) -> Self {
         return Board {
             tiles: [[0; 6]; 7],
             tiles_mirror: [[0; 6]; 7],
             turn,
-            player1,
-            player2,
             game_over: None,
         }
     }
 
-    /// Check whose turn it is
-    pub fn whose_turn(&self) -> Turn {
-        self.turn.clone()
-    }
-
     /// Drop a piece into the board
-    pub fn place(&mut self, column: usize) -> ConnectFourMessage {
+    pub fn place(&mut self, column: usize, turn: Turn) -> ConnectFourMessage {
         if let Some(result) = self.game_over {
             return result.clone();
         }
+
+        // just a sanity check
+        if turn != self.turn {
+            return ConnectFourMessage::WrongTurn;
+        }
+
 
         if column > 6 {
             return ConnectFourMessage::InvalidColumn;
