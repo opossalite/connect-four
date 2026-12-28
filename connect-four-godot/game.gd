@@ -12,10 +12,23 @@ const TILE_COLOR = ConnectFourTile.TILE_COLOR #import
 @onready var clickable_area_6: Area2D = $selectors/clickable_area6
 const CONNECT_FOUR_ARROW = preload("uid://d3on78ehobmhe")
 const CONNECT_FOUR_ARROW_SELECTED = preload("uid://bi2pgtvx2rg5u")
+@onready var red_win_text: Label = $RedWinText
+@onready var yellow_win_text: Label = $YellowWinText
+@onready var tie_text: Label = $TieText
 
 enum GameType {
 	PvP,
 	PvE,
+}
+
+enum ConnectFourMessage {
+	Ok,
+	ColumnFull,
+	InvalidColumn,
+	RedWin,
+	YellowWin,
+	Tie,
+	WrongTurn,
 }
 
 const OFFSETS: Array[int] = [-567, -378, -189, 0, 189, 378, 567]
@@ -29,6 +42,7 @@ var animation_running: bool = false
 var turn: TILE_COLOR
 var clickable_areas: Array[Area2D]
 var game_type: GameType
+var engine: GamePVP
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -46,7 +60,8 @@ func _ready() -> void:
 		area.mouse_entered.connect(entered_area.bind(i))
 		area.mouse_exited.connect(exited_area.bind(i))
 		area.input_event.connect(clicked_area.bind(i))
-	turn = randi_range(0, 1)
+	engine = GamePVP.create()
+	turn = engine.whose_turn() as TILE_COLOR
 
 ###
 ### SIGNALS
@@ -64,7 +79,7 @@ func animation_complete():
 		pass
 
 func entered_area(i: int):
-	if turn_lock == false:
+	if turn_lock == false and not engine.is_column_full(i) and not engine.is_game_over():
 		clickable_areas[i].get_child(1).texture = CONNECT_FOUR_ARROW_SELECTED
 
 func exited_area(i: int):
@@ -72,13 +87,16 @@ func exited_area(i: int):
 		clickable_areas[i].get_child(1).texture = CONNECT_FOUR_ARROW
 
 func clicked_area(_viewport: Node, event: InputEvent, _shape_idx: int, i: int):
-	if turn_lock == false and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		clickable_areas[i].get_child(1).texture = CONNECT_FOUR_ARROW
+	if turn_lock == false and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and not engine.is_column_full(i) and not engine.is_game_over():
 		new_tile(i, turn)
 
 ###
 ### FUNCTIONS
 ###
+
+func lock_visuals():
+	for i in 7:
+		clickable_areas[i].get_child(1).texture = CONNECT_FOUR_ARROW
 
 func release_lock_visuals():
 	var query := PhysicsPointQueryParameters2D.new()
@@ -87,15 +105,51 @@ func release_lock_visuals():
 	query.collide_with_bodies = false
 
 	for area in get_world_2d().direct_space_state.intersect_point(query):
-		if area.collider in clickable_areas:
-			area.collider.get_child(1).texture = CONNECT_FOUR_ARROW_SELECTED
+		if area.collider in clickable_areas and not engine.is_game_over():
+			var i := clickable_areas.find(area.collider) #get index so we can see if column is full now
+			if not engine.is_column_full(i):
+				area.collider.get_child(1).texture = CONNECT_FOUR_ARROW_SELECTED
 
-func new_tile(column: int, color: TILE_COLOR):
-	assert(column >= 0 and column <= 6, "Invalid column: " + str(column))
+func new_tile(column: int, color: TILE_COLOR) -> ConnectFourMessage:
+	var result := engine.place(column, color) as ConnectFourMessage
+	match result:
+		ConnectFourMessage.Ok:
+			# piece was placed correctly, continue as normal
+			pass
+		ConnectFourMessage.ColumnFull:
+			# must choose another spot
+			print("ERROR: Column full!")
+			return result
+		ConnectFourMessage.InvalidColumn:
+			# must choose another spot
+			print("ERROR: Column invalid!")
+			return result
+		ConnectFourMessage.RedWin:
+			# game ends
+			red_win_text.visible = true
+			pass
+		ConnectFourMessage.YellowWin:
+			# game ends
+			yellow_win_text.visible = true
+			pass
+		ConnectFourMessage.Tie:
+			# game ends
+			tie_text.visible = true
+			pass
+		ConnectFourMessage.WrongTurn:
+			# we fucked up
+			print("we fucked up")
+			print("switching the turn")
+			turn = TILE_COLOR.RED if turn == TILE_COLOR.YELLOW else TILE_COLOR.YELLOW
+			return result
+	
 	var offset := OFFSETS[column]
 	var tile: ConnectFourTile = TILE.instantiate()
 	add_child(tile)
 	tile.set_color(color)
 	tile.position = Vector2(offset, -1050)
 	turn_lock = true
+	lock_visuals()
 	tile.on_ground.connect(animation_complete)
+	
+	return ConnectFourMessage.Ok

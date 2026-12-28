@@ -12,8 +12,8 @@ const BOUNCE_CONSTANT := 0.6 #amount of force to preserve
 const REST_CONSTANT := 120.0 #amount of velocity under which we don't bounce
 
 enum TILE_COLOR {
-	RED,
-	YELLOW,
+	RED = 1,
+	YELLOW = -1,
 }
 
 var tile_color: TILE_COLOR = TILE_COLOR.RED
@@ -43,7 +43,6 @@ func _physics_process(delta: float) -> void:
 	if collision and velocity.y > 0:
 		if velocity.y < REST_CONSTANT:
 			velocity.y = 0.0
-			print("stopped")
 			on_ground.emit()
 			set_physics_process(false) #movement complete, but still acts as a collision body
 		else:

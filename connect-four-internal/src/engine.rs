@@ -1,12 +1,16 @@
+use godot::meta::GodotConvert;
 
 
-#[derive(Copy, Clone, PartialEq)]
+
+#[derive(Copy, Clone, PartialEq, Debug, GodotConvert)]
+#[godot(via = i64)]
 pub enum Turn {
     Red = 1,
-    Yellow = -1,
+    Yellow = (-1),
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, Debug, GodotConvert)]
+#[godot(via = i64)]
 pub enum ConnectFourMessage {
     Ok,
     ColumnFull,

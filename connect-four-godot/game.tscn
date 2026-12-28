@@ -98,3 +98,32 @@ shape = SubResource("WorldBoundaryShape2D_feb5d")
 
 [node name="Sprite2D" type="Sprite2D" parent="board" unique_id=1829980862]
 texture = ExtResource("3_fc0e3")
+
+[node name="RedWinText" type="Label" parent="." unique_id=982703553]
+visible = false
+offset_left = 781.0
+offset_top = -114.0
+offset_right = 1275.0
+offset_bottom = -15.0
+theme_override_colors/font_color = Color(1, 0, 0.014997959, 1)
+theme_override_font_sizes/font_size = 72
+text = "Red Wins!!!!"
+
+[node name="YellowWinText" type="Label" parent="." unique_id=428657050]
+visible = false
+offset_left = 781.0
+offset_top = -114.0
+offset_right = 1275.0
+offset_bottom = -15.0
+theme_override_colors/font_color = Color(1, 0.99885696, 0, 1)
+theme_override_font_sizes/font_size = 72
+text = "Yellow Wins!!!!"
+
+[node name="TieText" type="Label" parent="." unique_id=1624889189]
+visible = false
+offset_left = 781.0
+offset_top = -114.0
+offset_right = 1275.0
+offset_bottom = -15.0
+theme_override_font_sizes/font_size = 72
+text = "It's a tie!!!!"

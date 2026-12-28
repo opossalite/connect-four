@@ -1,28 +1,56 @@
+use godot::prelude::*;
+
 use crate::engine::{Board, ConnectFourMessage, Turn};
 
 
 
 /// Game between two players, thin wrapper over the internal Board struct
+#[derive(GodotClass)]
+#[class(no_init, base=RefCounted)]
 pub struct GamePVP {
     board: Board,
 }
+#[godot_api]
 impl GamePVP {
-    pub fn new(turn: Turn) -> Self {
-        GamePVP {
-            board: Board::new(turn)
-        }
+    #[func]
+    pub fn create() -> Gd<Self> {
+        Gd::from_object(GamePVP {
+            board: Board::new(Turn::Red)
+        })
     }
 
     /// Place a piece
-    pub fn place(&mut self, column: usize, turn: Turn) -> ConnectFourMessage {
-        self.board.place(column, turn)
+    #[func]
+    pub fn place(&mut self, column: i64, turn: Turn) -> ConnectFourMessage {
+        let Ok(col) = usize::try_from(column) else {
+            return ConnectFourMessage::InvalidColumn;
+        };
+        self.board.place(col, turn)
     }
 
     /// Check whose turn it is
+    #[func]
     pub fn whose_turn(&self) -> Turn {
         self.board.turn.clone()
     }
 
+    /// See if the given column is full
+    #[func]
+    pub fn is_column_full(&self, column: i64) -> bool {
+        let Ok(col) = usize::try_from(column) else {
+            return true; //just return that the column is full if they give us a meaningless number
+        };
+        self.board.tiles[col][5] != 0
+    }
+
+    /// See if the game ended for any reason
+    #[func]
+    pub fn is_game_over(&self) -> bool {
+        if let Some(_) = self.board.game_over {
+            return true;
+        }
+        return false;
+    }
 }
 
 
