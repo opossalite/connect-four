@@ -8,4 +8,4 @@ crate-type = ["cdylib"]
 
 [dependencies]
 godot = "0.5.6"
-tyrosine = "0.11.0"
+tyrosine = "0.13.0-alpha.1"

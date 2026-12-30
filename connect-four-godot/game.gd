@@ -39,7 +39,7 @@ const OFFSETS: Array[int] = [-567, -378, -189, 0, 189, 378, 567]
 
 var turn_lock: bool = false
 var animation_running: bool = false
-var turn: TILE_COLOR
+var turn: TILE_COLOR = TILE_COLOR.RED #actually randomized internally
 var clickable_areas: Array[Area2D]
 var game_type: GameType
 var engine: GamePVP

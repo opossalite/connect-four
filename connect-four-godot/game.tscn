@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://kkvw1qoqvfk3"]
 
 [ext_resource type="Script" uid="uid://bj1k8edh5sulm" path="res://game.gd" id="1_80nbo"]
+[ext_resource type="Texture2D" uid="uid://c1vd5j0o2hcak" path="res://assets/arrow.svg" id="2_fc0e3"]
 [ext_resource type="Texture2D" uid="uid://d3on78ehobmhe" path="res://assets/connect_four_arrow.svg" id="2_feb5d"]
 [ext_resource type="Texture2D" uid="uid://c3ofyov07uabt" path="res://assets/connect_four_board.svg" id="3_fc0e3"]
 
@@ -8,6 +9,43 @@
 size = Vector2(160, 1400)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_feb5d"]
+
+[sub_resource type="GDScript" id="GDScript_fc0e3"]
+script/source = "extends Node
+@onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
+@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var area_2d: Area2D = $Area2D
+const ARROW = preload(\"uid://c1vd5j0o2hcak\")
+const ARROW_SELECTED = preload(\"uid://dick2k8to17d4\")
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	var collision_shape := RectangleShape2D.new()
+	var texture_size := sprite_2d.texture.get_size()
+	collision_shape.size = Vector2(texture_size.x, texture_size.y)
+	collision_shape_2d.shape = collision_shape
+	
+	
+	area_2d.mouse_entered.connect(mouse_entered)
+	area_2d.mouse_exited.connect(mouse_exited)
+	area_2d.input_event.connect(mouse_clicked)
+
+
+func mouse_entered() -> void:
+	sprite_2d.texture = ARROW_SELECTED
+
+func mouse_exited() -> void:
+	sprite_2d.texture = ARROW
+
+func mouse_clicked(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+		return
+	get_tree().change_scene_to_file(\"res://menu.tscn\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc0e3"]
+size = Vector2(21, 20)
 
 [node name="game" type="Node2D" unique_id=1229354356]
 script = ExtResource("1_80nbo")
@@ -127,3 +165,17 @@ offset_right = 1275.0
 offset_bottom = -15.0
 theme_override_font_sizes/font_size = 72
 text = "It's a tie!!!!"
+
+[node name="back" type="Node2D" parent="." unique_id=1602504960]
+script = SubResource("GDScript_fc0e3")
+
+[node name="Area2D" type="Area2D" parent="back" unique_id=1665259061]
+position = Vector2(-1332, -827)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="back/Area2D" unique_id=82031824]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_fc0e3")
+
+[node name="Sprite2D" type="Sprite2D" parent="back" unique_id=801213026]
+position = Vector2(-1332, -827)
+texture = ExtResource("2_fc0e3")

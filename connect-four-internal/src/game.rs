@@ -1,4 +1,5 @@
 use godot::prelude::*;
+use tyrosine::{Lineage, LineageConfig, Project};
 
 use crate::engine::{Board, ConnectFourMessage, Turn};
 
@@ -68,14 +69,37 @@ impl GamePVE {
     }
 }
 
-
-/// Game between two AIs for training
-pub struct GameEVE {
-
+/// Runs games between AIs for training purposes
+#[derive(GodotClass)]
+#[class(no_init, base=RefCounted)]
+pub struct EvolutionManager {
+    lineage: Lineage,
+    generation_count: i64,
 }
-impl GameEVE {
+#[godot_api]
+impl EvolutionManager {
+    #[func]
+    pub fn create() -> Gd<Self> {
+        let proj = Project::named("connect-four").unwrap(); //just trust me bro
+        let config = LineageConfig::new(42, 7).species_stagnation_limit(None);
+        let lineage = proj.create_lineage(config).unwrap(); //lock in, homie
 
+        Gd::from_object(EvolutionManager {
+            lineage,
+            generation_count: 0,
+        })
+    }
+
+    /// Evolve one generation, returning results
+    #[func]
+    pub fn evolve_one_gen(&mut self) -> VarArray {
+        // TODO
+
+        self.generation_count += 1;
+        varray![self.generation_count, self.lineage.current().species().len() as i64]
+    }
 }
+
 
 
 

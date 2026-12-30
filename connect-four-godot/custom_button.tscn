@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cnha76q2hp603"]
+
+[ext_resource type="Script" uid="uid://dqmfjbejxatfm" path="res://custom_button.gd" id="1_bh02g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4s0ef"]
+
+[node name="custom_button" type="Node2D" unique_id=600420024]
+script = ExtResource("1_bh02g")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1355912914]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1638633483]
+shape = SubResource("RectangleShape2D_4s0ef")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=669498830]

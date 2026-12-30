@@ -14,9 +14,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -294.0
-offset_top = -137.0
+offset_top = -157.0
 offset_right = 294.0
-offset_bottom = -30.0
+offset_bottom = -50.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 72
@@ -29,13 +29,28 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -294.0
-offset_top = 36.0
 offset_right = 294.0
-offset_bottom = 143.0
+offset_bottom = 107.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 72
 text = "Player vs AI"
 
+[node name="EvE" type="Button" parent="." unique_id=1927863505]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = 171.0
+offset_right = 220.0
+offset_bottom = 278.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 72
+text = "Train AI"
+
 [connection signal="pressed" from="PvP" to="." method="_on_pv_p_pressed"]
 [connection signal="pressed" from="PvE" to="." method="_on_pv_e_pressed"]
+[connection signal="pressed" from="EvE" to="." method="_on_ev_e_pressed"]
