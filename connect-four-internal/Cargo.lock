@@ -19,6 +19,7 @@ name = "connect-four-internal"
 version = "0.1.0"
 dependencies = [
  "godot",
+ "rayon",
  "tyrosine",
 ]
 
@@ -338,9 +339,9 @@ dependencies = [
 
 [[package]]
 name = "tyrosine"
-version = "0.13.0-alpha.1"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09d698cd735c328709c91daeb43bc0a01d5b76bf0246406038b29db05bae6d44"
+checksum = "2d60d0304e478075ae0b9738811b08d28dad709b37bb3e90a631bda46f3b1b5e"
 dependencies = [
  "libm",
  "rand_chacha",
